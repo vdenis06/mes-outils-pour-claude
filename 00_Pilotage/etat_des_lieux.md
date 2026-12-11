@@ -7,7 +7,7 @@ Dernière mise à jour : 11/12/2026
 - **Prompts** (`prompts/`)
   - `faire-le-point_et_organisation.md` : installe le skill /faire-le-point, organise le projet cible, fait valider un plan unique, puis fait un premier point.
   - `panneau_taches.md` : installe le panneau « Tâches » (mod `projet-taches`) depuis la place de marché.
-- **Mod** `projet-taches` (`mods/projet-taches/`) : version 0.1.0, étiquette `projet-taches--v0.1.0` sur GitHub, 7 tests.
+- **Mod** `projet-taches` (`mods/projet-taches/`) : version 0.1.1 (hooks `command.run` et `tool.call` protégés par un `.catch`), étiquettes `projet-taches--v0.1.0` et `projet-taches--v0.1.1` sur GitHub, 7 tests.
 - **Place de marché** `mes-outils-pour-claude` (`.claude-plugin/marketplace.json`), publiée par le dépôt GitHub privé `vdenis06/mes-outils-pour-claude`, branche `main`. Elle livre ce qui est sur `main`.
 - **Scripts** (`scripts/`) : `installer_skill.py`, qui installe le skill d'un prompt dans un projet.
 - **Pilotage** (`00_Pilotage/`) : backlog, demandes, cet état des lieux, journal.
