@@ -17,3 +17,4 @@ Resp. : U = utilisateur, C = Claude. Statut : ✅ fait, 🔄 en cours, ⏳ à fa
 | T-09 | Vérifier dans une nouvelle session que le panneau s'affiche avec ce backlog | U | ⏳ | 0,25 | – | – |
 | T-10 | Figer la version livrée sur l'étiquette plutôt que sur main | C | ⏳ | ? | – | hors total ; seulement si T-09 ou l'usage montre un problème ; vérifier d'abord qu'une source épinglée accepte un sous-dossier |
 | T-11 | Améliorer la performance du panneau | C | ⏳ | ? | – | hors total ; seulement si une lenteur est constatée |
+| T-12 | Règle de régénération de la copie du skill (CLAUDE.md) et README à jour (scripts/, 00_Pilotage/) | C | ✅ | 0,25 | – | Fait le 11/12/2026 |

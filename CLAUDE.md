@@ -38,7 +38,8 @@ Arborescence : `prompts/` pour les prompts, `mods/<mod>/` pour les mods, `.claud
 ## Prompts
 
 - `prompts/` contient des textes que l'utilisateur colle en entier dans une session Claude Code ouverte dans un autre projet. Ils s'adressent à cette session, pas à celle qui travaille ici : ne les exécutez pas depuis ce dépôt, sauf si l'utilisateur le demande explicitement pour les tester ici.
-- Un prompt est autonome : il ne suppose rien du projet cible. Il peut embarquer le texte d'un skill, qui n'a alors pas d'autre source : modifiez-le dans le prompt lui-même. Il n'embarque jamais le code d'un mod : il l'installe depuis la place de marché de ce dépôt.
+- Un prompt est autonome : il ne suppose rien du projet cible. Il peut embarquer le texte d'un skill, qui n'a alors pas d'autre source : modifiez-le dans le prompt lui-même.
+- `.claude/skills/faire-le-point/SKILL.md` est une copie générée du skill de `prompts/faire-le-point_et_organisation.md`, versionnée pour ce dépôt : ne la modifiez jamais à la main. Après toute modification du skill dans le prompt, régénérez-la en supprimant le fichier puis en lançant `python scripts/installer_skill.py prompts/faire-le-point_et_organisation.md .claude/skills/faire-le-point/SKILL.md`, et commitez les deux ensemble. Il n'embarque jamais le code d'un mod : il l'installe depuis la place de marché de ce dépôt.
 - Tout nouveau prompt doit aussi être ajouté au tableau « Prompts » du [README.md](README.md).
 
 ## Mods
