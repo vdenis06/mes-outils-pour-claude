@@ -13,3 +13,4 @@ L'état d'avancement est porté par le backlog (`00_Pilotage/backlog.md`), pas i
 | 11/12/2026 | Lancer l'installation dans ce dépôt | T-07 |
 | 11/12/2026 | Organiser ce dépôt (étapes 1 et 2 du prompt) | T-08, T-09 |
 | 11/12/2026 | Régler la double source du skill et mettre le README à jour | T-12 |
+| 11/12/2026 | Ajouter les .catch aux deux hooks du mod (command.run et tool.call) | T-13 |

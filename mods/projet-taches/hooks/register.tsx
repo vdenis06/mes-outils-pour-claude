@@ -242,7 +242,7 @@ export const register: Register = on => {
     await $.ui.open({ id: PANE, title: `Tâches ${nomDossier(racine)}` })
 
     return { text: 'Panneau des tâches ouvert.' }
-  })
+  }).catch(($, e, next) => next(e)) // en cas d'échec, /taches suit son cours normal
 
   on('tool.call', async ($, e, next) => {
     try {
@@ -279,7 +279,7 @@ export const register: Register = on => {
     }
 
     return ran
-  })
+  }).catch(($, e, next) => next(e)) // un échec du suivi ne doit jamais bloquer l'outil
 
   on('turn.complete', async ($, e, next) => {
     const { value: n = 0 } = await $.state.get(tick)
