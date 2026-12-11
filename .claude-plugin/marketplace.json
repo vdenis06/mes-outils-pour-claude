@@ -1,0 +1,11 @@
+{
+  "name": "mes-outils-pour-claude",
+  "owner": { "name": "vdenis06" },
+  "plugins": [
+    {
+      "name": "projet-taches",
+      "source": "./mods/projet-taches",
+      "description": "Panneau « Tâches » générique pour tout projet qui a un backlog en tableau (ID, Statut, Estimation, Échéance…), ouvert par /taches."
+    }
+  ]
+}
