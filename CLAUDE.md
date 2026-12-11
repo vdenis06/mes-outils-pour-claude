@@ -32,4 +32,5 @@ Arborescence : `prompts/` pour les prompts, `mods/<mod>/` pour les mods, `.claud
   - `claude plugin validate .` puis `claude plugin validate mods/<mod>` : l'absence d'icône et de licence est un simple avertissement ;
   - `claude plugin test mods/<mod>` : tous les tests doivent passer.
 - Incrémentez la `version` de `mods/<mod>/.claude-plugin/plugin.json` à chaque modification du code : `claude plugin update` s'en sert pour livrer la nouvelle version aux projets.
+- Une fois la nouvelle version commitée et poussée, étiquetez-la : `claude plugin tag mods/<mod> --push` crée et pousse `<mod>--v<version>`. L'étiquette repère ce qui a été livré et permet d'y revenir ; elle ne retient rien : la place de marché livre ce qui est sur `main`, donc n'y poussez qu'un mod validé et testé.
 - Tout nouveau mod doit être ajouté à `marketplace.json` et au tableau « Mods » du [README.md](README.md).
