@@ -1,4 +1,4 @@
-Tu es lancé dans un projet dont tu ne sais rien au départ : déduis tout de ce dossier. Ce message contient trois choses : l'installation du skill /faire-le-point (étape 0), l'organisation du projet (étape 1), et le contenu du skill (étapes A à D, entre les lignes « ===== DÉBUT DU SKILL ===== » et « ===== FIN DU SKILL ===== »).
+Tu es lancé dans un projet dont tu ne sais rien au départ : déduis tout de ce dossier. Ce message contient quatre choses : l'installation du skill /faire-le-point (étape 0), l'organisation du projet (étape 1), un plan unique soumis à mon accord puis le premier point (étape 2), et le contenu du skill (étapes A à D, entre les lignes « ===== DÉBUT DU SKILL ===== » et « ===== FIN DU SKILL ===== »).
 
 ÉTAPE 0 — Installer le skill /faire-le-point dans ce projet
 1. Racine du projet : la racine du dépôt git (`git rev-parse --show-toplevel`), sinon le dossier courant. Si tu es dans un worktree, installe dans le worktree : le skill rejoindra la branche principale avec le reste au moment de la fusion.
@@ -35,10 +35,20 @@ But : que chaque information ait une seule place, connue de CLAUDE.md, et que ri
    - Fin de séance : une note `00_Pilotage/journal/AAAA-MM-JJ.md` (fait, décidé, reste à voir) ; `00_Pilotage/etat_des_lieux.md` mis à jour si ce qui existe ou marche a changé.
    - Outils : tout script réutilisé va dans `outils/`, jamais dans un dossier temporaire.
    - Rangement : /faire-le-point propose d'archiver les lignes terminées depuis plus de 30 jours.
-6. Propose un plan, sans rien modifier encore : un tableau | Avant | Après | Raison | pour les déplacements, fusions et créations ; les références à corriger (liens, CLAUDE.md, scripts, réglages) ; la section « Règles de suivi » ; les corrections de mémoire. Ne déplace pas ce dont l'emplacement est imposé (manifestes, .github, .claude, configuration à la racine, arborescence du code attendue par les outils de build). Attends l'accord de l'utilisateur.
-7. Une fois l'accord donné : déplace avec `git mv` si le projet est versionné, crée les fichiers manquants (vides, à part leur en-tête), écris la section « Règles de suivi », corrige les références, puis cherche les anciens chemins dans tout le projet : il ne doit plus en rester. Ne commite pas : liste ce qui a changé.
+6. Prépare le plan d'organisation, sans rien modifier et sans le présenter encore (il rejoint le plan unique de l'étape 2) : un tableau | Avant | Après | Raison | pour les déplacements, fusions et créations ; les références à corriger (liens, CLAUDE.md, scripts, réglages) ; la section « Règles de suivi » ; les corrections de mémoire. Ne déplace pas ce dont l'emplacement est imposé (manifestes, .github, .claude, configuration à la racine, arborescence du code attendue par les outils de build).
 
-Ensuite, exécute une première fois les étapes A à D ci-dessous.
+ÉTAPE 2 — Un seul plan, un seul accord, puis le premier point
+Cette première fois, ne t'arrête pas à chaque étape pour demander mon accord : rassemble tout dans un seul plan.
+1. Exécute les étapes A et B du skill en lecture seule, sur le backlog tel qu'il sera après le plan d'organisation (son chemin cible). Garde leurs propositions (création ou restructuration du backlog, valeurs déduites, « ? ») sans les présenter encore.
+2. Si le backlog a déjà la structure de l'étape B, ajoute aussi les propositions de l'étape D (archivage, doublons, découpage, ordre). Sinon, laisse l'étape D au prochain /faire-le-point : elle se juge sur un backlog déjà restructuré.
+3. Présente le plan unique, en trois parties numérotées : organisation (étape 1), backlog (étapes A et B), rangement (étape D, s'il y en a). Termine par une seule question : j'accepte tout, ou je retire des points par leur numéro. Attends ma réponse.
+4. Applique ce que j'ai accepté, dans cet ordre :
+   a. Organisation : déplace avec `git mv` si le projet est versionné, crée les fichiers manquants (vides, à part leur en-tête), écris la section « Règles de suivi », corrige les références, puis cherche les anciens chemins dans tout le projet : il ne doit plus en rester.
+   b. Backlog : applique l'étape B comme elle le prévoit une fois l'accord donné (copie de sauvegarde d'abord, aucun contenu supprimé).
+   c. Rangement : applique l'étape D comme elle le prévoit une fois l'accord donné.
+   Ne commite pas : liste ce qui a changé.
+5. Exécute l'étape C (le point) sur le backlog obtenu.
+Les fois suivantes, /faire-le-point s'exécute seul, étape par étape, comme le skill le décrit.
 
 
 ===== DÉBUT DU SKILL =====
