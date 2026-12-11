@@ -12,7 +12,7 @@ Skills et scripts personnels pour Claude Code.
 
 | Fichier | Rôle |
 |---|---|
-| `prompts/faire-le-point_et_panneau_taches.md` | Installe dans le projet courant le skill `/faire-le-point` (bilan du backlog : état, temps restant, échéances, prochaine étape) et le panneau « Tâches » (mod `projet-taches`, dont le code est inclus), puis fait un premier point. À coller en entier dans une session du projet. Le panneau demande une version de Claude Code qui gère les mods. |
+| `prompts/faire-le-point_et_panneau_taches.md` | Installe dans le projet courant le skill `/faire-le-point` (bilan du backlog : état, temps restant, échéances, prochaine étape, puis rangement et archivage des lignes terminées) et le panneau « Tâches » (mod `projet-taches`, dont le code est inclus), vérifie et réorganise le projet (pilotage dans `00_Pilotage/`, outils dans le projet et non dans un dossier temporaire, rôle de la mémoire), puis fait un premier point. À coller en entier dans une session du projet. Le panneau demande une version de Claude Code qui gère les mods. |
 
 ## Utiliser un skill
 

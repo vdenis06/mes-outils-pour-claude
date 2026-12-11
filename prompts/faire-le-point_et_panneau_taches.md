@@ -1,4 +1,4 @@
-Tu es lancé dans un projet dont tu ne sais rien au départ : déduis tout de ce dossier. Ce message contient trois choses : l'installation du skill /faire-le-point (étape 0), l'installation du panneau « Tâches » (étape 0 bis, avec le code du mod à créer), et le contenu du skill (étapes A à C, entre les lignes « ===== DÉBUT DU SKILL ===== » et « ===== FIN DU SKILL ===== »).
+Tu es lancé dans un projet dont tu ne sais rien au départ : déduis tout de ce dossier. Ce message contient quatre choses : l'installation du skill /faire-le-point (étape 0), l'installation du panneau « Tâches » (étape 0 bis, avec le code du mod à créer), l'organisation du projet (étape 1), et le contenu du skill (étapes A à D, entre les lignes « ===== DÉBUT DU SKILL ===== » et « ===== FIN DU SKILL ===== »).
 
 ÉTAPE 0 — Installer le skill /faire-le-point dans ce projet
 1. Racine du projet : la racine du dépôt git (`git rev-parse --show-toplevel`), sinon le dossier courant. Si tu es dans un worktree, installe dans le worktree : le skill rejoindra la branche principale avec le reste au moment de la fusion.
@@ -8,10 +8,10 @@ Tu es lancé dans un projet dont tu ne sais rien au départ : déduis tout de ce
    - un en-tête YAML :
      ---
      name: faire-le-point
-     description: Fait le point sur le projet courant à partir de son backlog (état, temps restant, échéances, décisions attendues, prochaine étape) ; contrôle d'abord la structure du backlog et propose de la compléter. À utiliser quand l'utilisateur dit « fais le point », « où en est-on », « état du projet », « /faire-le-point ».
+     description: Fait le point sur le projet courant à partir de son backlog (état, temps restant, échéances, décisions attendues, prochaine étape) ; contrôle d'abord la structure du backlog et propose de la compléter, puis propose de ranger et d'archiver ce qui est terminé. À utiliser quand l'utilisateur dit « fais le point », « où en est-on », « état du projet », « /faire-le-point ».
      ---
    - puis, tel quel, le texte situé entre les deux lignes de délimitation (sans les lignes elles-mêmes).
-5. Vérifie : relis le fichier, contrôle que l'en-tête s'ouvre et se ferme par « --- » et que les étapes A, B et C y sont entières.
+5. Vérifie : relis le fichier, contrôle que l'en-tête s'ouvre et se ferme par « --- » et que les étapes A, B, C et D y sont entières.
 6. Si le projet a un .gitignore qui exclut .claude/, dis-le (le skill ne serait pas versionné) sans le modifier. S'il est versionné, ne commite pas : signale seulement le nouveau fichier.
 
 ÉTAPE 0 bis — Installer le panneau « Tâches » (mod projet-taches)
@@ -32,7 +32,24 @@ Le panneau est un mod Claude Code (plugin à module de hooks) : il affiche, à c
 5. Activation, si a passe : depuis la racine du projet, `claude plugin install projet-taches@<nom de la place de marché qui le contient> --scope local` (jamais --scope user : le panneau s'ajouterait à ceux des projets qui ont déjà le leur).
 6. Vérifie : <racine>/.claude/settings.local.json contient `"projet-taches@<place de marché>": true` dans `enabledPlugins`.
 7. Dis-moi en une ligne ce qui a été installé (skill et panneau) et comment s'en servir : /faire-le-point pour le skill ; le panneau s'ouvre seul au démarrage d'une nouvelle session dans ce projet (ou par /taches). Ni le skill ni le panneau ne sont visibles dans la session en cours : il faut en ouvrir une nouvelle.
-Ensuite, exécute une première fois les étapes A à C ci-dessous.
+
+ÉTAPE 1 — Vérifier et optimiser l'organisation du projet
+But : que chaque information ait une seule place, connue de CLAUDE.md, et que rien d'utile au projet ne vive hors de son dossier. Si CLAUDE.md fixe déjà une organisation, elle prime : garde ses noms et n'applique ci-dessous que ce qui manque.
+1. Inventaire, en lecture seule : arborescence du projet sur trois niveaux (sans node_modules, .git, dist, build, .venv), rôle de chaque dossier, fichiers de suivi existants (backlog, todo, reste à faire, demandes, état des lieux, notes de séance) et doublons entre eux.
+2. Organisation cible, à adapter au projet :
+   - 00_Pilotage/backlog.md : la seule liste des actions, au format de l'étape B. Le reste à faire, ce sont ses lignes ⏳, 🔄 et ⛔ : pas d'autre liste. Une liste de tâches trouvée ailleurs (note, README, TODO.md) y est fusionnée, et l'original remplacé par un renvoi.
+   - 00_Pilotage/backlog_archive.md : les lignes terminées archivées (étape D), avec le même en-tête de tableau. Le panneau la lit pour compter les heures faites.
+   - 00_Pilotage/demandes.md : les demandes de l'utilisateur, une par ligne, dans un tableau | Date | Demande | Lignes du backlog |. La demande est résumée dans ses mots ; chacune renvoie à au moins un ID du backlog, qui seul porte l'état d'avancement.
+   - 00_Pilotage/etat_des_lieux.md : la photographie actuelle du projet (ce qui existe et où, ce qui marche, versions, environnements, limites connues), avec « Dernière mise à jour : JJ/MM/AAAA ». On la réécrit pour qu'elle reste vraie ; on n'y empile pas d'historique.
+   - 00_Pilotage/journal/AAAA-MM-JJ.md : une note par séance (fait, décidé, reste à voir), qu'on ne réécrit pas ensuite.
+   - outils/ (ou le dossier de scripts que le projet a déjà) : les scripts et outils dont le projet a besoin, chacun avec une ligne d'usage en tête.
+   - CLAUDE.md : l'index. Il cite ces chemins entre accents graves, à commencer par `00_Pilotage/backlog.md`, et donne les règles du projet ; il ne recopie pas leur contenu.
+3. Outils hors du projet : les dossiers temporaires (%TEMP%, AppData\Local\Temp, /tmp, le dossier de travail temporaire de la session) peuvent être vidés à tout moment. Cherche leurs chemins dans CLAUDE.md, le backlog, les notes, les skills, .claude/settings*.json et ta mémoire. Pour chaque fichier référencé qui existe encore, propose de le copier dans outils/ et de corriger la référence ; s'il a disparu, signale-le (à recréer, ou référence à retirer). Les fichiers temporaires ne servent qu'aux résultats intermédiaires, jamais à un outil qu'on réutilise.
+4. Mémoire : si tu disposes d'une mémoire persistante (par exemple les fichiers mémoire de Claude Code et leur index MEMORY.md), elle ne garde que ce qui n'a pas sa place dans le projet : préférences et corrections de l'utilisateur, pointeurs vers des ressources externes. Une tâche, un état ou une décision du projet va dans le backlog, l'état des lieux ou CLAUDE.md. Repère les entrées en double, périmées, contredites par les fichiers du projet (le fichier l'emporte) ou qui citent un chemin déplacé.
+5. Propose un plan, sans rien modifier encore : un tableau | Avant | Après | Raison | pour les déplacements, fusions et créations ; les références à corriger (liens, CLAUDE.md, scripts, réglages) ; les corrections de mémoire. Ne déplace pas ce dont l'emplacement est imposé (manifestes, .github, .claude, configuration à la racine, arborescence du code attendue par les outils de build). Attends l'accord de l'utilisateur.
+6. Une fois l'accord donné : déplace avec `git mv` si le projet est versionné, crée les fichiers manquants (vides, à part leur en-tête), corrige les références, puis cherche les anciens chemins dans tout le projet : il ne doit plus en rester. Ne commite pas : liste ce qui a changé.
+
+Ensuite, exécute une première fois les étapes A à D ci-dessous.
 
 Fichiers du mod (chemins relatifs au dossier marketplace-locale) :
 
@@ -590,4 +607,17 @@ Dans la langue du projet (français par défaut), en peu de lignes :
 4. Ce qui attend une action ou une décision de l'utilisateur.
 5. La prochaine étape recommandée, en une phrase, et pourquoi.
 Si une valeur du backlog a pu changer depuis son écriture (état d'un service, version, date), dis-le au lieu de la donner pour vraie. Mets à jour « Dernière mise à jour » seulement si le fichier a été modifié.
+
+## Étape D — Ranger et archiver le backlog (proposé seulement s'il y a matière)
+Repère, en lecture seule :
+- les lignes ✅ dont la note porte « Fait le » une date de plus de 30 jours : elles partent dans l'archive ; une ligne ✅ sans date de fin est signalée, pas archivée ;
+- les doublons (même action sous deux ID), et les lignes de plus de 8 h, à découper en lignes plus petites ;
+- l'ordre : dans chaque section, ⛔ puis 🔄 puis ⏳ (par échéance), puis ✅ ;
+- les autres listes de tâches du projet (note, README, TODO.md) qui n'ont pas été fusionnées dans le backlog.
+Propose ces changements, en liste courte, et attends l'accord de l'utilisateur. Une fois donné :
+- copie d'abord le backlog sous <nom>.avant_rangement_AAAA-MM-JJ.md ;
+- l'archive est <nom>_archive.md, à côté du backlog (c'est là que le panneau la cherche). Crée-la au besoin avec un titre, la ligne « Dernière mise à jour » et le même en-tête de tableau que le backlog ; ajoute-y les lignes en gardant leur section ;
+- ne renumérote jamais un ID. Un nouvel ID prend le plus grand numéro de son préfixe, archive comprise, plus un. Une ligne découpée garde son ID pour la première partie, avec une estimation réduite d'autant ; les autres parties reçoivent de nouveaux ID, et sa note les cite. Le total d'heures ne compte ainsi rien deux fois ;
+- vérifie : chaque ID d'avant est présent une seule fois dans le backlog ou l'archive, et les heures faites, archive comprise, n'ont pas changé ;
+- mets à jour « Dernière mise à jour » dans les deux fichiers.
 ===== FIN DU SKILL =====
