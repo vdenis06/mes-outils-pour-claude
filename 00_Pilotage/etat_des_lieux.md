@@ -20,7 +20,7 @@ Dernière mise à jour : 11/12/2026
 
 ## Installé dans ce dépôt
 
-- Skill `.claude/skills/faire-le-point/SKILL.md` (copie du skill du prompt ; non versionné pour l'instant).
+- Skill `.claude/skills/faire-le-point/SKILL.md` : copie générée du skill du prompt, versionnée ; elle se régénère avec `scripts/installer_skill.py` (règle dans CLAUDE.md).
 - Panneau `projet-taches@mes-outils-pour-claude`, actif en portée locale (`.claude/settings.local.json`, ignoré par git).
 
 ## Limites connues
