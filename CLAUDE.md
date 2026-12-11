@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Objet du dossier
 
-Ce dossier rassemble les skills, les scripts et les prompts personnels de l'utilisateur pour Claude. Ce n'est pas une application : il n'y a ni build, ni suite de tests globale. Chaque outil est autonome.
+Ce dossier rassemble les skills, les scripts, les prompts et les mods personnels de l'utilisateur pour Claude. Ce n'est pas une application : il n'y a ni build, ni suite de tests globale. Chaque outil est autonome ; seuls les mods ont des tests (voir « Mods »).
 
-Il est encore en démarrage. Complétez ce fichier dès que des conventions réelles apparaissent (arborescence, langage des scripts, façon de tester), et supprimez ce paragraphe à ce moment-là.
+Arborescence : `prompts/` pour les prompts, `mods/<mod>/` pour les mods, `.claude-plugin/marketplace.json` pour la place de marché qui les publie. Les skills et les scripts n'ont pas encore de dossier : créez `skills/` ou `scripts/` au premier besoin, et ajoutez-les ici.
 
 ## Skills
 

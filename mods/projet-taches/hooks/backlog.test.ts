@@ -11,6 +11,37 @@ test('advance termine l\'étape en cours et lance la suivante', async () => {
   expect(liste.map(t => t.status)).toEqual(['completed', 'in_progress'])
 })
 
+test('done et start marquent des étapes précises (1-based)', async () => {
+  const items = [
+    { content: 'a', status: 'in_progress' as const },
+    { content: 'b', status: 'pending' as const },
+    { content: 'c', status: 'pending' as const },
+  ]
+  const liste = appliquerPlan(appliquerPlan([], { items }), { done: [1], start: 3 })
+  expect(liste.map(t => t.status)).toEqual(['completed', 'pending', 'in_progress'])
+})
+
+// Le panneau lit le backlog suivi de son archive : les lignes archivées comptent dans les heures faites.
+test('backlog et archive additionnés', async () => {
+  const backlog = [
+    'Dernière mise à jour : 10/12/2026',
+    '| ID | Action | Resp. | Statut | Estimation (h) | Échéance | Note |',
+    '|---|---|---|---|---|---|---|',
+    '| T-02 | Suite | C | ⏳ | 2 | – | – |',
+  ].join('\n')
+  const archive = [
+    '# Archive',
+    'Dernière mise à jour : 01/12/2026',
+    '| ID | Action | Resp. | Statut | Estimation (h) | Échéance | Note |',
+    '|---|---|---|---|---|---|---|',
+    '| T-01 | Début | C | ✅ | 3 | – | Fait le 01/10/2026 |',
+  ].join('\n')
+  const b = lireBacklog(`${backlog}\n${archive}`)
+  expect([b.fait, b.total, b.restant]).toEqual([3, 5, 2])
+  expect(b.aFaire.map(l => l.id)).toEqual(['T-02'])
+  expect(b.majLe).toBe('10/12/2026')
+})
+
 // Format du skill faire-le-point : colonne Échéance, estimations parfois « ? ».
 const exemple = [
   '# Backlog',
