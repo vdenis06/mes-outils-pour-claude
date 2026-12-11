@@ -1,6 +1,7 @@
 {
   "name": "mes-outils-pour-claude",
   "owner": { "name": "vdenis06" },
+  "metadata": { "description": "Outils pour piloter un projet avec Claude Code : panneau « Tâches » (backlog, temps restant, échéances)." },
   "plugins": [
     {
       "name": "projet-taches",

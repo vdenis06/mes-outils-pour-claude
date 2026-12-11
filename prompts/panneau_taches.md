@@ -4,7 +4,7 @@ Le panneau est un mod Claude Code (plugin à module de hooks) : il affiche, à c
 
 1. Racine du projet : la racine du dépôt git (`git rev-parse --show-toplevel`), sinon le dossier courant.
 2. Place de marché : cherche `mes-outils-pour-claude` dans `claude plugin marketplace list`.
-   - Absente : `claude plugin marketplace add vdenis06/mes-outils-pour-claude`. Le dépôt est privé : si l'ajout échoue faute d'accès, arrête-toi et montre-moi la sortie (il faut que git puisse lire ce dépôt, par exemple après `gh auth login` et `gh auth setup-git`).
+   - Absente : `claude plugin marketplace add vdenis06/mes-outils-pour-claude`. Si l'ajout échoue, arrête-toi et montre-moi la sortie.
    - Présente : `claude plugin marketplace update mes-outils-pour-claude`.
 3. Contrôles avant d'activer, sans rien modifier sans mon accord ; arrête-toi et dis-moi lequel échoue :
    a. Pas d'autre panneau de tâches : lis <racine>/.claude/settings.json et <racine>/.claude/settings.local.json. Si `enabledPlugins` active un plugin autre que `projet-taches` qui répond à /taches ou dont le nom finit par « -taches », n'installe rien : il ferait un second panneau.
