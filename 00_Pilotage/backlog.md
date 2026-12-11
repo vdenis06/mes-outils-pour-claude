@@ -14,7 +14,7 @@ Resp. : U = utilisateur, C = Claude. Statut : ✅ fait, 🔄 en cours, ⏳ à fa
 | T-06 | Étiqueter les versions (projet-taches--v0.1.0) et regrouper les validations du premier passage | C | ✅ | ? | – | Fait le 11/12/2026 |
 | T-07 | Installer le panneau et le skill dans ce dépôt | C | ✅ | ? | – | Fait le 11/12/2026 |
 | T-08 | Organiser ce dépôt (00_Pilotage, backlog, demandes, règles de suivi) | C | ✅ | 0,5 | – | Fait le 11/12/2026 |
-| T-09 | Vérifier dans une nouvelle session que le panneau s'affiche avec ce backlog | U | ⏳ | 0,25 | – | – |
+| T-09 | Vérifier dans une nouvelle session que le panneau s'affiche avec ce backlog | U | ✅ | 0,25 | – | Fait le 11/12/2026 ; panneau vérifié dans une nouvelle session, mod installé ici en v0.1.1 |
 | T-10 | Figer la version livrée sur l'étiquette plutôt que sur main | C | ⏳ | ? | – | hors total ; seulement si T-09 ou l'usage montre un problème ; vérifier d'abord qu'une source épinglée accepte un sous-dossier |
 | T-11 | Améliorer la performance du panneau | C | ⏳ | ? | – | hors total ; seulement si une lenteur est constatée |
 | T-12 | Règle de régénération de la copie du skill (CLAUDE.md) et README à jour (scripts/, 00_Pilotage/) | C | ✅ | 0,25 | – | Fait le 11/12/2026 |
