@@ -6,7 +6,6 @@ Skills et scripts personnels pour Claude Code.
 
 - **Skills** : chaque skill tient dans un dossier qui contient un `SKILL.md`. Le frontmatter de ce fichier porte `name` et `description`.
 - **Scripts** (`scripts/`) : outils autonomes, pour Windows avec PowerShell 7, Git Bash ou Python. `installer_skill.py` extrait le skill embarqué dans un prompt et l'installe dans un projet.
-- **Pilotage** (`00_Pilotage/`) : suivi de ce dépôt (backlog, demandes, état des lieux, journal de séance), lu par le panneau « Tâches ».
 - **Prompts** (`prompts/`) : textes à coller dans une session Claude Code ouverte dans un projet.
 - **Mods** (`mods/`) : plugins Claude Code à module de hooks, distribués par la place de marché de ce dépôt (`.claude-plugin/marketplace.json`, nom `mes-outils-pour-claude`).
 

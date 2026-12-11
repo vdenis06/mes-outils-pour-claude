@@ -8,6 +8,9 @@ desktop.ini
 .env.*
 .claude/settings.local.json
 
+# Suivi local du dépôt, non publié
+00_Pilotage/
+
 # Python
 __pycache__/
 *.pyc

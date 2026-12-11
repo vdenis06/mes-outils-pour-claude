@@ -1,1 +1,1 @@
-{ "name": "projet-taches", "version": "0.1.1", "description": "Panneau « Tâches » générique : liste de la session, agents, backlog du projet courant (colonnes lues par leur en-tête), temps restant et échéances, ouvert par /taches.", "types": "./types/index.d.ts" }
+{ "name": "projet-taches", "version": "0.1.2", "description": "Panneau « Tâches » générique : liste de la session, agents, backlog du projet courant (colonnes lues par leur en-tête), temps restant et échéances, ouvert par /taches.", "types": "./types/index.d.ts" }

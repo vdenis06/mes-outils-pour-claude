@@ -10,6 +10,8 @@ Arborescence : `prompts/` pour les prompts, `mods/<mod>/` pour les mods, `.claud
 
 ## Pilotage
 
+`00_Pilotage/` reste en local : il est ignoré par git et n'est donc ni versionné ni publié. Il n'existe que sur cette machine.
+
 - `00_Pilotage/backlog.md` : la seule liste des actions (format de l'étape B du skill /faire-le-point). Le reste à faire, ce sont ses lignes ⏳, 🔄 et ⛔.
 - `00_Pilotage/backlog_archive.md` : les lignes terminées archivées par /faire-le-point.
 - `00_Pilotage/demandes.md` : les demandes de l'utilisateur, chacune reliée à des ID du backlog.

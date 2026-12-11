@@ -27,14 +27,14 @@ test('backlog et archive additionnés', async () => {
     'Dernière mise à jour : 10/12/2026',
     '| ID | Action | Resp. | Statut | Estimation (h) | Échéance | Note |',
     '|---|---|---|---|---|---|---|',
-    '| T-02 | Suite | C | ⏳ | 2 | – | – |',
+    '| T-02 | Tâche H | C | ⏳ | 2 | – | – |',
   ].join('\n')
   const archive = [
     '# Archive',
     'Dernière mise à jour : 01/12/2026',
     '| ID | Action | Resp. | Statut | Estimation (h) | Échéance | Note |',
     '|---|---|---|---|---|---|---|',
-    '| T-01 | Début | C | ✅ | 3 | – | Fait le 01/10/2026 |',
+    '| T-01 | Tâche I | C | ✅ | 3 | – | Fait le 01/10/2026 |',
   ].join('\n')
   const b = lireBacklog(`${backlog}\n${archive}`)
   expect([b.fait, b.total, b.restant]).toEqual([3, 5, 2])
@@ -48,10 +48,10 @@ const exemple = [
   'Dernière mise à jour : 11/12/2026',
   '| ID | Action | Resp. | Statut | Estimation (h) | Échéance | Note |',
   '|---|---|---|---|---|---|---|',
-  '| T-01 | Inventaire | C | ✅ | ? | – | Fait le 24/11/2026 |',
-  '| T-09 | Remarques | U | ⏳ | 3,5 | 15/01/2027 | – |',
-  '| T-15 | Intégrer | C | ⛔ | 3 | 01/12/2026 | Bloqué |',
-  '| T-20 | Sans chiffre | C | ⏳ | ? | – | – |',
+  '| T-01 | Tâche A | C | ✅ | ? | – | Fait le 24/11/2026 |',
+  '| T-09 | Tâche B | U | ⏳ | 3,5 | 15/01/2027 | – |',
+  '| T-15 | Tâche C | C | ⛔ | 3 | 01/12/2026 | Bloqué |',
+  '| T-20 | Tâche D | C | ⏳ | ? | – | – |',
 ].join('\n')
 
 test('format avec colonne Échéance', async () => {
@@ -71,12 +71,12 @@ test('format avec colonne Échéance', async () => {
 const variante = [
   '| ID | Action | Resp. | Statut | Estimation (h) | Note | Agent (modèle · effort) |',
   '|---|---|---|---|---|---|---|',
-  '| G-01 | Rangement | C | ✅ | 1,5 | Fait | – |',
-  '| Z-04 | Sonnette | U + C | ⏳ | 1 | échéance 31/03/2027 | sonnet · medium |',
+  '| G-01 | Tâche E | C | ✅ | 1,5 | Fait | – |',
+  '| Z-04 | Tâche F | U + C | ⏳ | 1 | échéance 31/03/2027 | sonnet · medium |',
   '',
   '| ID | Point | Resp. | Statut | Estimation (h) | Note | Agent (modèle · effort) |',
   '|---|---|---|---|---|---|---|',
-  '| O-15 | Traceurs | U | ⏳ | 0,1 | hors total | – |',
+  '| O-15 | Tâche G | U | ⏳ | 0,1 | hors total | – |',
 ].join('\n')
 
 test('format avec échéance dans la note et tableaux successifs', async () => {
