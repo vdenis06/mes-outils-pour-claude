@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { appliquerPlan, cheminDansClaude, enRetard, ligneEcheance, ligneTemps, lireBacklog, nomDossier } from './register'
+import { appliquerPlan, cheminDansClaude, enRetard, ligneEcheance, ligneTemps, lireBacklog, nomDossier, prefixesDansClaude } from './register'
 
 test('advance termine l\'étape en cours et lance la suivante', async () => {
   const items = [
@@ -97,4 +97,24 @@ test('chemin du backlog dans CLAUDE.md, archive écartée', async () => {
   expect(cheminDansClaude('Voir `00_Pilotage/backlog_archive.md` et `00_Pilotage/backlog.md`.')).toBe('00_Pilotage/backlog.md')
   expect(cheminDansClaude('rien')).toBeUndefined()
   expect(nomDossier('C:\\Users\\x\\Mon projet\\')).toBe('Mon projet')
+  expect(cheminDansClaude('Backlog : `../00_Pilotage/backlog.md`.')).toBe('../00_Pilotage/backlog.md')
+})
+
+// Sous-projet : CLAUDE.md restreint le panneau à certains préfixes d'ID.
+test('filtre par préfixes déclarés dans CLAUDE.md', async () => {
+  const claude = 'Identifiants : `SITE-`, `LI-`.\nPréfixes du panneau Tâches : `LI-`, `ART-`.'
+  const prefixes = prefixesDansClaude(claude)
+  expect(prefixes).toEqual(['LI', 'ART'])
+  expect(prefixesDansClaude('Identifiants : `SITE-`, `LI-`.')).toBeUndefined()
+  const texte = [
+    '| ID | Action | Resp. | Statut | Estimation (h) | Échéance | Note |',
+    '|---|---|---|---|---|---|---|',
+    '| SITE-01 | Site | V | ⏳ | 1 | – | – |',
+    '| LI-02 | Post | C | ⏳ | 2 | – | – |',
+    '| ART-03 | Article | C | ✅ | 3 | – | – |',
+  ].join('\n')
+  expect(lireBacklog(texte).aFaire.map(l => l.id)).toEqual(['SITE-01', 'LI-02'])
+  const b = lireBacklog(texte, prefixes)
+  expect(b.aFaire.map(l => l.id)).toEqual(['LI-02'])
+  expect([b.fait, b.total]).toEqual([3, 5])
 })

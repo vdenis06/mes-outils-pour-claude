@@ -17,7 +17,7 @@ Les deux outils fonctionnent séparément. Ils vont bien ensemble : le bouton du
 
 ## Le format du backlog
 
-Les deux outils lisent un fichier `00_Pilotage/backlog.md`, ou le chemin que le `CLAUDE.md` du projet écrit entre accents graves. Le panneau cherche aussi `backlog.md`, `BACKLOG.md` et `docs/backlog.md`.
+Les deux outils lisent un fichier `00_Pilotage/backlog.md`, ou le chemin que le `CLAUDE.md` du projet écrit entre accents graves. Le panneau cherche aussi `backlog.md`, `BACKLOG.md` et `docs/backlog.md`. Pour un sous-projet qui partage le backlog de son dossier parent, son `CLAUDE.md` désigne ce backlog (`../00_Pilotage/backlog.md`) et une ligne « Préfixes du panneau Tâches : `SITE-` » : le panneau n'affiche alors que les lignes de ces préfixes.
 
 ```markdown
 # Backlog

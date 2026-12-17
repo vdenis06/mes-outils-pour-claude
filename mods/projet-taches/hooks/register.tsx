@@ -116,9 +116,10 @@ export const lireEntete = (c: string[]): Colonnes | undefined => {
   }
 }
 
-// Lignes à identifiant (T-01, G-02, O-15…) de chaque tableau précédé d'un en-tête
-// reconnu. Une note « hors total » retire la ligne du calcul du temps.
-export const lireBacklog = (texte: string): Backlog => {
+// Lignes à identifiant (T-01, G-02, SITE-15…) de chaque tableau précédé d'un en-tête
+// reconnu. Une note « hors total » retire la ligne du calcul du temps. Avec
+// `prefixes`, seules les lignes de ces préfixes sont gardées (sous-projet).
+export const lireBacklog = (texte: string, prefixes?: string[]): Backlog => {
   const lignes: Ligne[] = []
   let col: Colonnes | undefined
   for (const brute of texte.split(/\r?\n/)) {
@@ -133,7 +134,8 @@ export const lireBacklog = (texte: string): Backlog => {
       continue
     }
     const id = c[0] ?? ''
-    if (!col || !/^[A-Z]{1,3}-\d+[a-z]?$/.test(id)) continue
+    if (!col || !/^[A-Z]{1,6}-\d+[a-z]?$/.test(id)) continue
+    if (prefixes && !prefixes.includes(id.split('-')[0]!)) continue
     const val = (i?: number) => (i === undefined ? '' : (c[i] ?? ''))
     const note = val(col.note)
     const estimation = val(col.estimation).replace(',', '.')
@@ -201,9 +203,17 @@ export const enRetard = (l: Ligne, aujourdhui: string) =>
 export const cheminDansClaude = (claude: string): string | undefined =>
   [...claude.matchAll(/`([^`\s]*backlog[^`\s]*\.md)`/gi)].map(m => m[1]!).find(p => !/archive/i.test(p))
 
+// Préfixes d'ID de la ligne « Préfixes du panneau … : `LI-`, `ART-` » de CLAUDE.md ; absente : tous.
+export const prefixesDansClaude = (claude: string): string[] | undefined => {
+  const ligne = claude.match(/^.*préfixes du panneau.*$/im)?.[0] ?? ''
+  const p = [...ligne.matchAll(/`([A-Z]{1,6})-`/g)].map(m => m[1]!)
+
+  return p.length ? p : undefined
+}
+
 export const nomDossier = (racine: string) => racine.replace(/\\/g, '/').replace(/\/+$/, '').split('/').pop() ?? racine
 
-type Trouve = { chemin: string; texte: string }
+type Trouve = { chemin: string; texte: string; prefixes?: string[] }
 
 export const register: Register = on => {
   // Premier backlog lisible : celui que désigne CLAUDE.md, puis les emplacements habituels.
@@ -214,7 +224,7 @@ export const register: Register = on => {
       const texte = await lire(`${racine}/${chemin}`).catch(() => undefined)
       // Un fichier sans tableau à colonne « ID » n'est pas un backlog lisible.
       if (texte !== undefined && /^\s*\|\s*ID\s*\|/im.test(texte)) {
-        return { chemin, texte }
+        return { chemin, texte, prefixes: prefixesDansClaude(claude) }
       }
     }
 
@@ -305,7 +315,7 @@ export const register: Register = on => {
     if (trouve) {
       // Les lignes ✅ archivées comptent encore dans les heures faites ; archive absente : ignorée.
       const archive = await $.fs.read(`${racine}/${trouve.chemin.replace(/\.md$/i, '_archive.md')}`).catch(() => '')
-      backlog = lireBacklog(`${trouve.texte}\n${archive}`)
+      backlog = lireBacklog(`${trouve.texte}\n${archive}`, trouve.prefixes)
     }
     const skill = await $.fs.read(`${racine}/${SKILL}`).then(() => true, () => false)
     const demande = skill
@@ -364,7 +374,12 @@ export const register: Register = on => {
         <Text dimColor>Terminées : {finies}</Text>
         <Text bold>Backlog {nom}</Text>
         {backlog === undefined && <Text dimColor>Aucun backlog trouvé ({CANDIDATS.join(', ')}).</Text>}
-        {backlog && <Text dimColor>{trouve?.chemin}</Text>}
+        {backlog && (
+          <Text dimColor>
+            {trouve?.chemin}
+            {trouve?.prefixes ? ` (préfixes ${trouve.prefixes.join(', ')})` : ''}
+          </Text>
+        )}
         {backlog?.bloque.map(l => (
           <Text>⛔ {ligne(l)}</Text>
         ))}
